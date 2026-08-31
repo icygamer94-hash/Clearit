@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClearIt — Make Anything Easier</title>
+<meta name="description" content="Free tools that turn confusing text into clear, simple language. No AI, no account, no cost.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#080b12;color:#f5f7fb}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #202633}.logo{font-size:23px;font-weight:850}.logo span{color:#7c5cff}nav a{color:#aeb6c7;text-decoration:none;margin-left:25px;font-size:14px}
+.hero{text-align:center;padding:70px 20px 35px}.badge{display:inline-block;padding:7px 12px;border:1px solid #302a55;background:#15122a;border-radius:999px;color:#b9aaff;font-size:12px;font-weight:700}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-4px;margin:22px auto 18px;max-width:850px}h1 span{color:#8d79ff}
+.hero p{color:#9ea7b8;max-width:650px;margin:auto;font-size:18px;line-height:1.6}.app{max-width:950px;margin:35px auto 70px;padding:0 20px}
+.card{background:#10151f;border:1px solid #252c39;border-radius:22px;padding:20px;box-shadow:0 20px 70px #0007}
+textarea{width:100%;min-height:190px;resize:vertical;background:#0a0e15;color:#fff;border:1px solid #293140;border-radius:15px;padding:18px;font:inherit;outline:none}textarea:focus{border-color:#7058ff}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}select,button{font:inherit}select{background:#151b26;color:#dce2ec;border:1px solid #293140;padding:11px;border-radius:10px}
+button{border:0;border-radius:11px;padding:12px 18px;background:#765cff;color:white;font-weight:800;cursor:pointer}button.secondary{background:#171d29;border:1px solid #293140}
+.result{display:none;margin-top:18px;background:#0b1018;border:1px solid #293140;border-radius:15px;padding:20px;line-height:1.7}.result h3{margin-top:0}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.example{background:#10151f;border:1px solid #252c39;border-radius:15px;padding:16px;color:#b7c0d1;cursor:pointer}.example:hover{border-color:#6651df}.example b{color:#fff;display:block;margin-bottom:7px}
+.tools{max-width:1000px;margin:0 auto 80px;padding:0 20px}.tools h2{text-align:center;font-size:34px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tool{padding:20px;background:#10151f;border:1px solid #252c39;border-radius:17px}.tool h3{margin:0 0 8px}.tool p{color:#929caf;font-size:14px;line-height:1.5;margin:0}
+footer{text-align:center;padding:35px;color:#697386;border-top:1px solid #202633;font-size:13px}
+@media(max-width:700px){.grid,.examples{grid-template-columns:1fr}h1{letter-spacing:-2px}}
+</style></head>
+<body>
+<header><div class="logo">Clear<span>It</span> ✦</div><nav><a href="#tools">Tools</a><a href="#about">About</a></nav></header>
+<main>
+<div class="hero"><div class="badge">100% FREE • NO AI • NO ACCOUNT</div><h1>Make confusing text<br><span>actually make sense.</span></h1><p>Paste a message, assignment, email, or instructions. ClearIt uses free built-in tools to help you understand and organize it — with no API and no surprise bill.</p></div>
+<div class="app"><div class="card">
+<textarea id="input" placeholder="Paste text here..."></textarea>
+<div class="row"><select id="mode"><option value="simple">Make it simpler</option><option value="key">Key points</option><option value="actions">Find actions & deadlines</option><option value="words">Count words & characters</option></select><button onclick="runTool()">✨ Clear it</button><button class="secondary" onclick="clearAll()">Clear</button></div>
+<div id="result" class="result"></div>
+<div class="examples"><div class="example" onclick="example(0)"><b>📄 Fine print</b>“Renews automatically unless cancelled…”</div><div class="example" onclick="example(1)"><b>🏫 School</b>“Analyze the primary source…”</div><div class="example" onclick="example(2)"><b>💼 Work</b>“Please submit by EOD…”</div></div>
+</div></div>
+
+<section class="tools" id="tools"><h2>Free tools</h2><div class="grid">
+<div class="tool"><h3>🔤 Simple Text</h3><p>Removes common formal filler and swaps many complicated phrases for easier wording.</p></div>
+<div class="tool"><h3>📌 Key Points</h3><p>Breaks text into sentences and highlights likely important ones.</p></div>
+<div class="tool"><h3>⏰ Deadlines</h3><p>Finds dates, times, deadlines, and action phrases in the text.</p></div>
+<div class="tool"><h3>🔢 Text Counter</h3><p>Instantly count words, characters, sentences, and paragraphs.</p></div>
+<div class="tool"><h3>🧹 Clean Text</h3><p>Remove extra spaces and clean up messy copied text.</p></div>
+<div class="tool"><h3>🔗 Shareable</h3><p>Everything runs in your browser. Your pasted text isn't sent to an AI server.</p></div>
+</div></section>
+
+<section class="tools" id="about"><h2>Why ClearIt?</h2><div class="grid">
+<div class="tool"><h3>💸 No API bill</h3><p>This version does not call an AI API, so there is no model usage charge.</p></div>
+<div class="tool"><h3>⚡ Instant</h3><p>The tools run directly in your browser.</p></div>
+<div class="tool"><h3>🔒 Private</h3><p>Your text stays in your browser while you're using the site.</p></div>
+</div></section>
+</main><footer>ClearIt © 2026 — Free tools for understanding information.</footer>
+<script>
+const ex=[
+"Your subscription will renew automatically unless cancelled 48 hours prior to the renewal date.",
+"Analyze the primary source and evaluate how the author's perspective influenced the historical context.",
+"Please submit the completed report by EOD Friday. Any outstanding items should be flagged accordingly."
+];
+function example(i){document.getElementById('input').value=ex[i];document.getElementById('mode').value=i===2?'actions':i===1?'key':'simple';runTool()}
+function clean(s){return s.replace(/\s+/g,' ').trim()}
+function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function runTool(){
+ const s=document.getElementById('input').value.trim(), mode=document.getElementById('mode').value, r=document.getElementById('result');
+ if(!s){r.style.display='block';r.innerHTML='<h3>Paste something first 👀</h3><p>Put some text in the box above.</p>';return}
+ let out='';
+ if(mode==='words'){
+   const words=s.match(/\S+/g)||[], chars=s.length, sentences=(s.match(/[.!?]+(?=\s|$)/g)||[]).length, paras=s.split(/\n\s*\n/).filter(x=>x.trim()).length;
+   out=`<h3>📊 Text stats</h3><ul><li><b>${words.length}</b> words</li><li><b>${chars}</b> characters</li><li><b>${sentences}</b> sentences</li><li><b>${paras}</b> paragraph${paras===1?'':'s'}</li></ul>`;
+ } else {
+   let t=clean(s);
+   const replacements={
+    "in order to":"to","prior to":"before","subsequent to":"after","at this point in time":"now",
+    "due to the fact that":"because","in the event that":"if","with regard to":"about",
+    "approximately":"about","utilize":"use","obtain":"get","commence":"start","terminate":"end",
+    "additional":"extra","assistance":"help","regarding":"about","demonstrate":"show",
+    "require":"need","individuals":"people","numerous":"many","sufficient":"enough",
+    "endeavor":"try","purchase":"buy","request":"ask for","modify":"change","therefore":"so"
+   };
+   if(mode==='simple'){
+     Object.keys(replacements).forEach(k=>t=t.replace(new RegExp('\\b'+k+'\\b','gi'),replacements[k]));
+     out='<h3>✨ Simpler version</h3><p>'+esc(t)+'</p>';
+   } else if(mode==='key'){
+     let ss=t.split(/(?<=[.!?])\s+/).filter(Boolean);
+     let important=ss.filter(x=>/(must|need|required|deadline|due|submit|cancel|pay|before|after|will|should|important|Friday|Monday|Tuesday|Wednesday|Thursday|Saturday|Sunday|\$|\d)/i.test(x));
+     if(!important.length) important=ss.slice(0,Math.min(3,ss.length));
+     out='<h3>📌 Key points</h3><ul>'+important.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+   } else {
+     const hits=t.match(/[^.!?]*(?:must|need to|required|submit|due|deadline|cancel|pay|renew|before|by|no later than|EOD|end of day)[^.!?]*[.!?]?/gi)||[];
+     const dates=t.match(/\b(?:today|tomorrow|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}(?:,\s*\d{4})?|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)\b/gi)||[];
+     out='<h3>⏰ Actions & deadlines</h3>'+(hits.length?'<ul>'+hits.map(x=>'<li>'+esc(clean(x))+'</li>').join('')+'</ul>':'<p>No obvious action/deadline phrase found.</p>')+(dates.length?'<p><b>Possible dates:</b> '+dates.map(esc).join(', ')+'</p>':'');
+   }
+ }
+ r.style.display='block';r.innerHTML=out;
+}
+function clearAll(){document.getElementById('input').value='';document.getElementById('result').style.display='none'}
+</script>
+</body></html>
